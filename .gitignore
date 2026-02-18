@@ -1,0 +1,19 @@
+node_modules
+dist
+dist-electron
+release
+.npm-cache
+.cursor
+.vscode
+.idea
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+# OS + tooling
+Thumbs.db
+*.swp
+*.swo
+

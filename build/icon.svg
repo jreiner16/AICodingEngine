@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#272822"/>
+  <!-- Left angle bracket -->
+  <path d="M240 330 L140 512 L240 694" fill="none" stroke="#a6e22e" stroke-width="74" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Right angle bracket -->
+  <path d="M784 330 L884 512 L784 694" fill="none" stroke="#a6e22e" stroke-width="74" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Render ACE using text for spacing -->
+  <text x="287" y="520" text-anchor="start" dominant-baseline="middle" font-size="220" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" fill="#f8f8f2" textLength="360" lengthAdjust="spacingAndGlyphs">ACE</text>
+  <!-- Cursor block -->
+  <rect x="667" y="390" width="70" height="250" fill="#a6e22e"/>
+</svg>

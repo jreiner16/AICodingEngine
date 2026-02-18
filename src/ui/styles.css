@@ -1,0 +1,626 @@
+:root {
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font: var(--mono);
+  --control-h: 34px;
+  --radius: 0px;
+  --radius-sm: 0px;
+
+  /* Base chrome (project-style by default) */
+  /* Monokai */
+  --bg: #272822;
+  --panel: #272822;
+  --panel2: #272822; /* keep headers same color */
+  --border: #3e3d32;
+  --text: #f8f8f2;
+  --muted: #75715e;
+  --danger: #f92672;
+
+  /* Interaction tokens (overridden per panel where needed) */
+  --hoverBorder: #49483e;
+  --hoverBg: #33342d;
+  --focusOutline: #a6e22e;
+}
+
+/* No global themes; panels define their own palette below. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.app {
+  height: 100vh;
+  display: grid;
+  gap: 0;
+  padding: 0;
+  background: var(--bg);
+}
+
+.panel {
+  background: var(--panel);
+  color: var(--text);
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  box-shadow: none;
+}
+
+.splitter {
+  background: var(--bg);
+  position: relative;
+}
+
+.splitter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--border);
+  opacity: 1;
+}
+
+.splitter.v {
+  cursor: col-resize;
+}
+
+.splitter.h {
+  cursor: row-resize;
+}
+
+.splitter:hover::after {
+  background: var(--hoverBorder);
+}
+
+/* Panel palettes */
+.panel.left {
+  /* Inherit global (Monokai) tokens */
+}
+
+.panel.center {
+  /* Inherit global (Monokai) tokens */
+}
+
+.panel.right {
+  /* Inherit global (Monokai) tokens */
+}
+
+.panel.bottom {
+  /* Inherit global (Monokai) tokens */
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel2);
+}
+
+.panelHeaderMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.panelPath {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.panelTitle {
+  font-size: 11px;
+  font-family: var(--mono);
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+  transition: background 120ms ease, border-color 120ms ease, transform 80ms ease;
+}
+
+.btn:hover {
+  border-color: var(--hoverBorder);
+  background: var(--hoverBg);
+}
+
+.btn:active {
+  transform: translateY(0.25px);
+}
+
+.btnPrimary {
+  border-color: var(--hoverBorder);
+  background: var(--hoverBg);
+}
+
+.btnDanger {
+  border-color: rgba(249, 38, 114, 0.65);
+  background: rgba(249, 38, 114, 0.14);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.rowCanShrink {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.selectInline {
+  width: auto;
+  flex: 1 1 220px;
+  min-width: 140px;
+  max-width: 360px;
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-h);
+  height: var(--control-h);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, transform 80ms ease;
+}
+
+.iconBtn:hover {
+  border-color: var(--hoverBorder);
+  background: var(--hoverBg);
+}
+
+.iconBtn:active {
+  transform: translateY(0.25px);
+}
+
+.btn:focus-visible,
+.iconBtn:focus-visible,
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible {
+  outline: 2px solid var(--focusOutline);
+  outline-offset: 2px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.left {
+  grid-area: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.center {
+  grid-area: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.bottom {
+  grid-area: bottom;
+  display: flex;
+  flex-direction: column;
+}
+
+.right {
+  grid-area: right;
+  display: flex;
+  flex-direction: column;
+}
+
+.scroll {
+  overflow: auto;
+}
+
+.tree {
+  padding: 6px 6px 8px 6px;
+  font-size: 13px;
+}
+
+.treeItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 2px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.treeItem:hover {
+  background: var(--hoverBg);
+}
+
+.treeItemActive {
+  background: var(--hoverBg);
+  outline: 1px solid var(--hoverBorder);
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 6px 6px 0 6px;
+  overflow: auto;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel2);
+}
+
+.tab {
+  max-width: 280px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 0;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.tabActive {
+  border-color: var(--hoverBorder);
+  background: var(--hoverBg);
+}
+
+.tabName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #75715e; /* Monokai muted */
+}
+
+.dotDirty {
+  background: #f92672; /* Monokai pink */
+}
+
+.editorWrap {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+}
+
+.chatWrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.chatMessages {
+  flex: 1;
+  min-height: 0;
+  padding: 10px;
+}
+
+.revertBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background: #2d2e27;
+}
+
+.msg {
+  margin: 0 0 10px 0;
+  padding: 10px 10px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: transparent;
+  line-height: 1.35;
+  white-space: pre-wrap;
+}
+
+.msgUser {
+  border-color: var(--border);
+  background: transparent;
+}
+
+.msgAssistant {
+  border-color: var(--border);
+  background: transparent;
+}
+
+.chatContent {
+  display: grid;
+  gap: 10px;
+}
+
+.chatText {
+  white-space: pre-wrap;
+}
+
+.codeWrap {
+  border: 1px solid var(--border);
+  background: #2d2e27; /* Monokai-ish panel */
+}
+
+.codeHeader {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.codeBlock {
+  margin: 0;
+  padding: 10px 10px;
+  overflow: auto;
+  background: transparent;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.codeBlock code {
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: pre;
+}
+
+.diffBlock {
+  padding: 8px 0;
+}
+
+.diffLine {
+  padding: 0 10px;
+}
+
+.diffMeta {
+  color: #75715e;
+}
+
+.diffHunk {
+  color: #66d9ef;
+}
+
+.diffAdd {
+  color: #a6e22e;
+}
+
+.diffDel {
+  color: #f92672;
+}
+
+.aceBlock {
+  color: #f8f8f2;
+}
+
+.chatComposer {
+  border-top: 1px solid var(--border);
+  padding: 10px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 8px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  outline: none;
+}
+
+.select {
+  height: var(--control-h);
+  padding: 0 10px;
+}
+
+.input {
+  min-height: var(--control-h);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 90px;
+  max-height: 220px;
+}
+
+/* Scrollbars (nice, subtle) */
+.scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.scroll::-webkit-scrollbar-thumb {
+  background: #3e3d32;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.scroll::-webkit-scrollbar-thumb:hover {
+  background: #49483e;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.terminalBody {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+}
+
+.hint {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Modal */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal {
+  width: min(720px, 100%);
+  max-height: min(80vh, 820px);
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modalTitle {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.modalBody {
+  padding: 12px;
+  overflow: auto;
+}
+
+.modalFooter {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.settingsSectionTitle {
+  margin: 10px 0 8px 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.settingRow {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.settingLabel {
+  font-size: 13px;
+  color: var(--text);
+  padding-top: 7px;
+}
+
+.settingControl {
+  min-width: 0;
+}
+
+.settingInline {
+  max-width: 140px;
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switchTrack {
+  width: 42px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  position: relative;
+}
+
+.switchTrack::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--muted);
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.switch input:checked + .switchTrack {
+  border-color: var(--hoverBorder);
+  background: var(--hoverBg);
+}
+
+.switch input:checked + .switchTrack::after {
+  transform: translateX(20px);
+  background: var(--text);
+}
+
+.modal .hint {
+  color: var(--muted);
+}
+

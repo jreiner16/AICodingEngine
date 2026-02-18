@@ -1,0 +1,83 @@
+{
+  "name": "aceai",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A minimal Cursor-like AI coding engine (Electron + Monaco + xterm + OpenAI chat).",
+  "main": "dist-electron/main.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "postinstall": "node scripts/fix-node-pty-perms.mjs",
+    "gen:icons": "node scripts/gen-icons.mjs",
+    "clean": "node scripts/clean.mjs",
+    "dev": "concurrently -k \"vite\" \"npm run electron:watch\"",
+    "electron:watch": "concurrently -k \"npm run electron:build -- --watch\" \"wait-on dist-electron/main.js http://127.0.0.1:5174 && npm run electron:run\"",
+    "electron:build": "tsc -p electron/tsconfig.build.json",
+    "electron:run": "env -u ELECTRON_RUN_AS_NODE electron .",
+    "build": "vite build && npm run electron:build && electron-builder --dir",
+    "dist": "CI=false vite build && npm run electron:build && CI=false electron-builder",
+    "dist:mac": "CI=false vite build && npm run electron:build && CI=false electron-builder --mac",
+    "dist:win": "npm run gen:icons && CI=false vite build && npm run electron:build && CI=false electron-builder --win --x64",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p electron/tsconfig.json --noEmit",
+    "lint": "eslint ."
+  },
+  "build": {
+    "appId": "com.ace.aceai",
+    "productName": "AceAI",
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "publish": "never",
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "package.json"
+    ],
+    "asar": true,
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "build/icon.png",
+      "target": [
+        "dir",
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "zip"
+      ]
+    }
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.6.0",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/xterm": "^5.5.0",
+    "clsx": "^2.1.1",
+    "diff": "^8.0.3",
+    "node-pty": "^1.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^32.2.7",
+    "electron-builder": "^25.1.8",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.16",
+    "png-to-ico": "^3.0.1",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7",
+    "wait-on": "^8.0.2"
+  }
+}
